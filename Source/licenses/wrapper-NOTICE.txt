@@ -1,0 +1,41 @@
+onlyoffice-purewarrenq
+Copyright (c) 2026 onlyoffice-purewarrenq contributors
+
+This is a modified version of software based on ONLYOFFICE.
+Modification date: 2026-09-16.
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW.
+
+This program incorporates or is based on:
+
+1. ONLYOFFICE Document Server / web-apps / sdkjs / x2t
+   Copyright (c) Ascensio System SIA
+   License: GNU Affero General Public License v3.0
+   https://github.com/ONLYOFFICE
+   Original developer: ONLYOFFICE (Ascensio System SIA).
+
+2. onlyoffice-web-comp
+   Copyright (c) electroluxcode
+   License: GNU Affero General Public License v3.0
+   https://github.com/electroluxcode/onlyoffice-web-comp
+
+Interactive UI notices: the desktop "关于" dialog states that this is a
+modified work based on ONLYOFFICE, with no warranty, and how to open
+LICENSE. The in-editor header keeps the original ONLYOFFICE product logo
+for origin marking.
+
+Trademarks: AGPL does not grant rights to use the ONLYOFFICE name or logo
+as your own product branding. See ONLYOFFICE trademark policy.
+
+Some non-code materials from upstream (illustrations / technical docs)
+may be licensed under CC BY-SA 4.0; program code remains AGPLv3.
+
+If you modify this program and run it on a network server, AGPL section 13
+requires that users interacting with it remotely must be offered the
+corresponding source code.

@@ -1,0 +1,7 @@
+# 对应源码校验基于字节，保留原始换行与二进制内容。
+* -text
+*.zip binary
+*.png binary
+*.xlsx binary
+*.gz binary
+*.xz binary

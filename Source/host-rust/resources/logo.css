@@ -1,0 +1,13 @@
+.toolbar .box-tabs .extra.left:not(:has(.hedset)),
+#box-document-title > .extra { display: none !important; }
+.extra #header-logo,
+#box-document-title #header-logo { visibility: hidden !important; }
+#warrenq-bottom-logo { display: flex; align-items: center; flex: none; height: 100%; padding: 0 8px 0 6px; order: -1; }
+#warrenq-bottom-logo #header-logo { visibility: visible !important; height: auto; padding: 0; display: flex; align-items: center; }
+#warrenq-bottom-logo #header-logo i { cursor: default; width: 86px; height: 20px; display: inline-block; vertical-align: middle; background-image: url("/packages/onlyoffice/9.4.0-ce/web-apps/apps/common/main/resources/img/header/dark-logo_s.svg"); background-repeat: no-repeat; background-size: contain; background-position: center; }
+#box-document-title { display: flex !important; }
+#box-document-title > .extra { order: 0; }
+#box-document-title > .lr-separator,
+#box-document-title > #id-box-doc-name { order: 1; }
+#box-document-title > .hedset[role="menubar"] { order: 2; flex: none; }
+#box-document-title > .hedset:not([role="menubar"]) { order: 3; }

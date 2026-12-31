@@ -1,0 +1,32 @@
+WarrenQ-F1-Office
+
+WarrenQ-F1-Office is a separately maintained document editing component
+for desktop applications. It communicates through local service interfaces.
+
+Original software
+ONLYOFFICE Docs Community Edition 9.4.0-129
+Copyright (C) 2009–2026 Ascensio System SIA.
+
+Licensing
+Except where otherwise indicated, WarrenQ-F1-Office is distributed under
+the GNU Affero General Public License, version 3. See LICENSE.
+The original and modified ONLYOFFICE software remains subject to the
+additional terms reproduced in Source/licenses/ONLYOFFICE.txt.
+Certain non-code assets are licensed under CC BY-SA 4.0. Other components
+retain their own notices and terms, including any applicable permissions
+to use later license versions. See Source/licenses/wrapper-NOTICE.txt
+and the other component notices in Source/licenses/.
+
+Modifications and attribution
+The WarrenQ team adapted the editor for local use, modified document
+handling and the conversion workflow, and separated the local service.
+See Source/licenses/NOTICE.txt for the dated modifications and credits.
+
+Corresponding source
+The Office release matching your distribution provides the complete
+corresponding source and build materials free of charge. See
+Source/licenses/SOURCES.txt and
+https://github.com/openGildata/WarrenQ-F1-Office/releases
+
+Trademarks
+This notice grants no rights to third-party trademarks, logos or branding.

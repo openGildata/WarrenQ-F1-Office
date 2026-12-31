@@ -1,0 +1,51 @@
+WarrenQ-F1 文档组件 · 9.4.0-129.20261222
+
+配套源码包
+WarrenQ-Office-9.4.0-129.20261222-source.zip
+
+请向提供本试用版的 WarrenQ-F1 项目组索取上述同版本源码包，免费获取。
+解压后从 BUILD.md 开始。Source 目录包含适配工程、本地服务、桌面示例和构建脚本。
+Office-source.zip 是其中的适配源码副本，third-party/exceljs.min.js.map 为 ExcelJS 源码映射。
+上游快照和转换器构建资料位于外层压缩包的 Upstream、Inputs 和 Build 目录。
+
+以下是可直接获取的上游版本。无需购买商业许可即可下载这些开源资料。
+
+ONLYOFFICE Docs Community 9.4.0-129
+https://github.com/ONLYOFFICE/DocumentServer/releases/tag/v9.4.0
+https://github.com/ONLYOFFICE/sdkjs/archive/75b53d504bfd81bfa35d59bb57dd9e56f7c9235d.tar.gz
+https://github.com/ONLYOFFICE/web-apps/archive/1993a6d89731af0fcb5129ebf0ee380076fea5a9.zip
+https://github.com/ONLYOFFICE/core/archive/a016fc2868b9f99f59dd30aa2088e68bbe5104af.tar.gz
+https://github.com/ONLYOFFICE/build_tools/archive/cf4cac0846d03e2e00a6fec5d1ecd4e9463086d5.tar.gz
+https://github.com/ONLYOFFICE/server/archive/13142e41dfc9e1c337bbe76f0222d4b2ce7efbc8.tar.gz
+https://github.com/ONLYOFFICE/core-fonts/archive/7030c6681fb5bbed560675cb42422f91df15d5c9.tar.gz
+https://github.com/ONLYOFFICE/dictionaries/archive/d3223bbb777883db66ac3cd249f71c6ebdc992c7.tar.gz
+构建标签为 v9.4.0.129。官方发布仓库 v9.4.0 另有合并后的子模块指针，见
+https://github.com/ONLYOFFICE/DocumentServer/tree/fb73d33c85f59d1a5d2e5a5ed05388ebc2418337
+本地仅提供静态编辑器和适配代码，未安装或运行官方服务端。
+
+CryptPad x2t-WASM v9.3.2+4 的上游基线（含 core、Dockerfile 和 build.sh）
+https://github.com/cryptpad/onlyoffice-x2t-wasm/archive/17bd0351dd86be42e98382086938e18969a4e7ab.zip
+
+
+封装上游与第三方依赖
+https://github.com/electroluxcode/onlyoffice-web-comp/tree/99dbe255893b82fba46b82b337c571eb7d41f668
+https://github.com/exceljs/exceljs/archive/refs/tags/v4.4.0.tar.gz
+https://packages.debian.org/source/bookworm/fonts-liberation2
+https://github.com/liberationfonts/liberation-fonts/tree/2.1.5
+https://www.onlyoffice.com/trademark-policy
+
+本地转换器 2026-12-22
+配套源码包中的 Upstream/Clean/x2t-no-gpc.tar.gz 为清理后的源码，改动清单见 x2t-changes.json。
+Build/build-x2t.sh 与 Build/prepare-local.py 包含构建调整。配套工具和依赖在 Inputs/Native。
+工具链采用 Emscripten 4.0.11 和 ONLYOFFICE build_tools v9.3.0.140。
+SHA-256
+d58a8363d0ef86e0913a2976cafb25535451dd8a1e053cd4fa7091bf83811fdf  x2t-no-gpc.tar.gz
+bacdc51ecf52e70bc3d8c51e037a6776b7c39c0afe0736e63cda139fbad9ffe6  x2t.zip
+5cc2aca0af534a53c110318ed49cb25bc70d89d02f7a34e957b4262e42103df7  x2t.wasm
+e2f79cf6b71d10a7b5db695dcb4043afb1c5e0412520201bf71d6f12f97648d7  x2t.js
+
+独立文档服务 · 2026-12-22
+服务、浏览器页面、文档交互协议和组装工具对应 Office-source.zip 中的 host、web、vendor、PROTOCOL.md 和 tools。
+本次构建使用 .NET SDK 10.0.405，运行时 10.0.16。Linux 跨平台发布使用 PublishAotClang 1.0.5。
+https://github.com/dotnet/runtime/tree/v10.0.16
+https://www.nuget.org/packages/PublishAotClang/1.0.5

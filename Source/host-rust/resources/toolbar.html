@@ -1,0 +1,112 @@
+<script id="warrenq-office-logo-move">
+(function () {
+  if (window.__warrenqOfficeLogoMoved) return;
+  window.__warrenqOfficeLogoMoved = true;
+  var css = __WARRENQ_LOGO_CSS__;
+
+  function injectStyle(doc) {
+    if (!doc || doc.getElementById('warrenq-office-logo-style')) return;
+    var style = doc.createElement('style');
+    style.id = 'warrenq-office-logo-style';
+    style.textContent = css;
+    (doc.head || doc.documentElement).appendChild(style);
+  }
+
+  function placeDock(doc, dock) {
+    var bar = doc.querySelector('.statusbar');
+    if (bar) {
+      dock.removeAttribute('data-warrenq-float');
+      dock.style.cssText = '';
+      if (dock.parentElement !== bar) bar.insertBefore(dock, bar.firstChild);
+      return;
+    }
+    if (dock.getAttribute('data-warrenq-float') === '1' && dock.parentElement === doc.body) return;
+    dock.setAttribute('data-warrenq-float', '1');
+    dock.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:10000;height:24px;';
+    if (doc.body && dock.parentElement !== doc.body) doc.body.appendChild(dock);
+  }
+
+  function userAnchor(root) {
+    if (!root) return null;
+    var slot = root.querySelector('[data-layout-name="header-user"], .btn-current-user, .slot-btn-user-name');
+    if (!slot) return null;
+    return slot.closest('.hedset') || slot.parentElement;
+  }
+
+  function relocateQat(doc) {
+    var qat = doc.querySelector('.hedset[role="menubar"]');
+    if (!qat) return;
+    var title = doc.getElementById('box-document-title');
+    if (title && title.contains(qat)) {
+      var titleUser = userAnchor(title);
+      if (titleUser && titleUser.parentElement === title && qat.nextElementSibling !== titleUser) {
+        title.insertBefore(qat, titleUser);
+      }
+      return;
+    }
+    var right = doc.querySelector('#box-right-btn-group') || doc.querySelector('.toolbar .box-tabs .extra.right');
+    if (!right) return;
+    var rightUser = userAnchor(right);
+    if (rightUser && rightUser.parentElement && qat.nextElementSibling !== rightUser) {
+      rightUser.parentElement.insertBefore(qat, rightUser);
+    } else if (qat.parentElement !== right) {
+      right.insertBefore(qat, right.firstChild);
+    }
+  }
+
+  function relocate(doc) {
+    if (!doc || !doc.documentElement) return;
+    injectStyle(doc);
+    var inHeader = doc.querySelector('.extra #header-logo, #box-document-title #header-logo');
+    var dock = doc.getElementById('warrenq-bottom-logo');
+    if (!dock) {
+      dock = doc.createElement('div');
+      dock.id = 'warrenq-bottom-logo';
+    }
+    if (inHeader) {
+      inHeader.classList.add('logo-light');
+      dock.replaceChildren(inHeader);
+    }
+    if (dock.firstChild) placeDock(doc, dock);
+    relocateQat(doc);
+  }
+
+  function hookFrames(root) {
+    if (!root) return;
+    try {
+      var frames = root.querySelectorAll('iframe');
+      for (var i = 0; i < frames.length; i++) hookIframe(frames[i]);
+    } catch (ex) {}
+  }
+
+  function hookDoc(doc) {
+    if (!doc || doc.__warrenqLogoHooked) return;
+    doc.__warrenqLogoHooked = true;
+    relocate(doc);
+    __WARRENQ_SCAN_FRAMES__
+    try {
+      new MutationObserver(function () {
+        relocate(doc);
+        __WARRENQ_SCAN_FRAMES__
+      }).observe(doc.documentElement || doc, { childList: true, subtree: true });
+    } catch (ex) {}
+  }
+
+  function hookIframe(iframe) {
+    if (!iframe || iframe.__warrenqLogoFrame) return;
+    iframe.__warrenqLogoFrame = true;
+    iframe.addEventListener('load', function () {
+      try { hookWin(iframe.contentWindow); } catch (ex) {}
+    });
+    try { hookWin(iframe.contentWindow); } catch (ex) {}
+  }
+
+  function hookWin(win) {
+    if (!win) return;
+    try { hookDoc(win.document); } catch (ex) {}
+  }
+
+  hookWin(window);
+  document.addEventListener('DOMContentLoaded', function () { hookWin(window); });
+})();
+</script>

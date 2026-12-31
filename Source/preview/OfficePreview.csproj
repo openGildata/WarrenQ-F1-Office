@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>WarrenQ-Office</AssemblyName>
+    <RootNamespace>WarrenQ.Office</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
+    <PublishAot>true</PublishAot>
+    <OptimizationPreference>Size</OptimizationPreference>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <GLibcVersion Condition="'$(GLibcVersion)' == ''">2.28</GLibcVersion>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <PathMap>$(MSBuildProjectDirectory)/..=/_</PathMap>
+    <IlcGenerateStackTraceData>false</IlcGenerateStackTraceData>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64'">
+    <LinkerArg Include="/PDBALTPATH:WarrenQ-Office.pdb" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows')) and ('$(RuntimeIdentifier)' == 'linux-arm64' or '$(RuntimeIdentifier)' == 'linux-x64')">
+    <PackageReference Include="PublishAotClang" Version="1.0.5" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../host/src/Protocol.cs" Link="Protocol.cs" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Controls.WebView" Version="12.1.2" />
+    <PackageReference Include="SkiaSharp" Version="4.151.1" />
+    <PackageReference Include="HarfBuzzSharp" Version="14.4.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'linux-arm64' or '$(RuntimeIdentifier)' == 'linux-x64'">
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.151.1" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="14.4.0" />
+  </ItemGroup>
+  <!-- 本机调试时启动本次编译的独立服务。按 RID 发布仍使用原有的 Native AOT 装配流程。 -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == ''">
+    <ProjectReference Include="../host/OfficeHost.csproj" ReferenceOutputAssembly="false"
+                      Private="false" OutputItemType="OfficeHostAssembly" />
+    <None Include="../docs/examples/weekly-review.xlsx" Link="Samples/weekly-review.xlsx"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <Target Name="PrepareDesktopPreview" AfterTargets="Build"
+          Condition="'$(RuntimeIdentifier)' == '' and '$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_HostFolder>@(OfficeHostAssembly->'%(RootDir)%(Directory)')</_HostFolder>
+      <_HostTarget>$(TargetDir)Office/host/$(NETCoreSdkRuntimeIdentifier)/</_HostTarget>
+      <OfficeAssetsDir Condition="'$(OfficeAssetsDir)' == '' and Exists('$(MSBuildProjectDirectory)/../../out/Office/index.html')">$(MSBuildProjectDirectory)/../../out/Office</OfficeAssetsDir>
+      <OfficeAssetsDir Condition="'$(OfficeAssetsDir)' == ''">$(LocalAppData)/WarrenQ-Office/Editor/9.4.0-129.20261222</OfficeAssetsDir>
+    </PropertyGroup>
+    <Error Condition="'$(_HostFolder)' == '' or !Exists('$(_HostFolder)WarrenQ.Office.Host.dll')" Text="未找到文档服务，请先生成 OfficeHost 项目。" />
+    <ItemGroup>
+      <_HostFiles Include="$(_HostFolder)WarrenQ.Office.Host*" />
+      <_OtherOfficeRids Include="win-x64;linux-x64;linux-arm64;osx-x64;osx-arm64" Exclude="$(NETCoreSdkRuntimeIdentifier)" />
+      <_EditorFiles Include="$(OfficeAssetsDir)/**/*" Exclude="$(OfficeAssetsDir)/host/**/*;$(OfficeAssetsDir)/legal/**/*;$(OfficeAssetsDir)/packages/onlyoffice/LICENSE" Condition="Exists('$(OfficeAssetsDir)/index.html')" />
+    </ItemGroup>
+    <RemoveDir Directories="$(TargetDir)Office/legal" />
+    <RemoveDir Directories="@(_OtherOfficeRids->'$(TargetDir)Office/host/%(Identity)')" />
+    <Delete Files="$(TargetDir)Office/packages/onlyoffice/LICENSE;$(TargetDir)Office/assets/index-B3VPZ-zj.js;$(TargetDir)Office/host/$(NETCoreSdkRuntimeIdentifier)/SHA256SUMS.txt" />
+    <Copy SourceFiles="@(_HostFiles)" DestinationFolder="$(_HostTarget)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_EditorFiles)" DestinationFiles="@(_EditorFiles->'$(TargetDir)Office/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Warning Condition="!Exists('$(TargetDir)Office/index.html') Or !Exists('$(TargetDir)Office/LICENSE.txt') Or !Exists('$(TargetDir)Office/THIRD-PARTY-NOTICES.txt')" Text="缺少编辑器资源。请在解决方案目录运行 ./Source/build.ps1，再重新生成 OfficePreview。" />
+  </Target>
+</Project>

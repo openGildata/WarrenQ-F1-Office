@@ -1,0 +1,21 @@
+# 大档案通过同版本 Release 附件提供。仓库保留源码和构建配置。
+/WarrenQ-Office-*-source.zip
+/Release/
+/Build/
+/Office-source.zip
+/Inputs/
+/Upstream/
+/Office/
+/Candidate/
+/Preview/
+/out/
+**/__pycache__/
+**/node_modules/
+**/bin/
+**/obj/
+*.partial
+*.user
+.DS_Store
+Thumbs.db
+.vs/
+*.suo
