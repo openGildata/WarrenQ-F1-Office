@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WarrenQ-F1 Office 是基于 ONLYOFFICE 社区版的开源桌面文档组件，可在应用内打开、编辑和保存 DOCX、XLSX、PPTX。">
+  <title>WarrenQ-F1 Office · 开源桌面文档组件</title>
+  <link rel="alternate" hreflang="zh-CN" href="?lang=zh">
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="icon" href="assets/office.svg">
+  <link rel="stylesheet" href="site.css">
+  <link rel="preload" href="assets/folder.png" as="image">
+  <script defer src="assets/motion-12.35.2.js"></script>
+  <script defer src="office.js"></script>
+</head>
+<body id="top">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.8.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.4 2.4 0 0 1 .8-1.6c-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11.6 11.6 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.2 3.1a4.8 4.8 0 0 1 1.2 3.2c0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="reload" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a8.7 8.7 0 1 1 .9 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 5.8a1.3 1.3 0 0 1 2-1.1L19 11a1.2 1.2 0 0 1 0 2L8 19.3a1.3 1.3 0 0 1-2-1.1Z"/></symbol>
+    <symbol id="lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 2v6h5M9 12h6M9 16h4"/></symbol>
+    <symbol id="sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11M15 9v11"/></symbol>
+    <symbol id="slide" viewBox="0 0 24 24"><path d="M2 4h20M4 4v12h16V4M12 16v4m-4 2 4-2 4 2M8 12l3-3 2 2 3-3"/></symbol>
+    <symbol id="win" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1m3 0h.1"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h1m-1 11h1"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  </svg>
+  <header>
+    <div class="nav wrap">
+      <a href="#top" class="brand"><img width="37" height="37" src="assets/office.svg" alt="">WarrenQ-F1 Office</a>
+      <nav id="nav" aria-label="页面导航">
+        <a href="#demo"><span data-en="Demo">功能演示</span></a>
+        <a href="#start"><span data-en="Quick start">快速开始</span></a>
+        <a href="#integration"><span data-en="Integration">应用接入</span></a>
+        <a href="#license"><span data-en="License">开源许可</span></a>
+      </nav>
+      <div class="tools">
+        <div class="lang" role="group" aria-label="语言">
+          <svg class="icon globe" aria-hidden="true"><use href="#lang"/></svg>
+          <a data-lang="zh" lang="zh-CN" href="?lang=zh" hreflang="zh-CN" aria-current="true">中文</a>
+          <i aria-hidden="true"></i>
+          <a data-lang="en" lang="en" href="?lang=en" hreflang="en">English</a>
+        </div>
+        <a class="git" href="https://github.com/openGildata/WarrenQ-F1-Office" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon github" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span><svg class="icon open" aria-hidden="true"><use href="#open"/></svg></a>
+        <button class="hamburger" aria-controls="nav" aria-expanded="false" aria-label="菜单"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="intro">
+        <h1 id="name">WarrenQ-F1 <span>Office</span></h1>
+        <p><span data-en="Edit Word, Excel and PowerPoint files inside your desktop app.">在桌面应用中直接编辑 Word、Excel 和 PowerPoint 文件。</span></p>
+        <div class="actions">
+          <a href="#start" class="button primary"><span data-en="Quick start">快速开始</span><svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#demo" class="button secondary"><svg class="icon play" aria-hidden="true"><use href="#play"/></svg><span data-en="View demo">体验示例</span></a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="object"><img fetchpriority="high" width="1774" height="887" src="assets/folder.png" alt=""></div>
+        <div class="callout doc"><svg class="icon file" aria-hidden="true"><use href="#file"/></svg>DOCX<svg viewBox="0 0 99 42"><path d="M1 1h58l36 36"/><circle cx="95" cy="37" r="3.5"/></svg></div>
+        <div class="callout xls"><svg class="icon grid-icon" aria-hidden="true"><use href="#sheet"/></svg>XLSX<svg viewBox="0 0 314 77"><path d="M312 75h-45l-54-38H40L4 4"/><circle cx="4" cy="4" r="3.5"/></svg></div>
+        <div class="callout ppt"><svg class="icon slide" aria-hidden="true"><use href="#slide"/></svg>PPTX<svg viewBox="0 0 99 42"><path d="M98 1H40L4 37"/><circle cx="4" cy="37" r="3.5"/></svg></div>
+        <i class="cross c1"></i><i class="cross c2"></i><i class="cross c3"></i><i class="cross c4"></i>
+      </div>
+      <div class="platforms"><span><span data-en="Build targets">构建目标</span></span>
+        <b><svg viewBox="0 0 20 20"><path d="M1 3.7 8.4 2.6v7H1zm8.4-1.3L19 1v8.6H9.4zM1 10.5h7.4v7L1 16.4zm8.4 0H19V19l-9.6-1.4z"/></svg>Windows</b>
+        <b><svg viewBox="0 0 20 20"><path d="M16.7 6.7c-2.2 1.4-2.9 5 .5 6.8-.5 1.6-2.3 5-4 5-1.3 0-1.6-.8-3.3-.8-1.6 0-2.2.8-3.4.8C4 18.5.2 11.2 3 7.3c1-1.5 2.3-2.2 4-2.2 1.1 0 2.2.8 3 .8.9 0 2.3-.9 3.6-.9 1.2 0 2.3.5 3.1 1.7zM10 4.7A4.7 4.7 0 0 1 14 .4c.1 2.3-1.8 4.5-4 4.3z"/></svg>macOS</b>
+        <b><svg viewBox="0 0 24 24"><path d="M12 1c-4.5 0-4.9 4.5-4.8 6.6C7.3 10.3 3 13 3 17l-1 3c-.4 1.5.8 1.2 2.8 1.6 2.4.8 3.9 1.7 5.5-.1h3.3c1.9 2.2 4.2.7 5.3-.4l3-1.3c1-.9-.6-1.9-1-3.8-.3-3-3.9-6-3.9-8.6C17 4.8 16.3 1 12 1Zm-2 4c1 0 1.2 1.7 1.1 2L10 7.8C8.8 7.4 8.9 5 10 5Zm4 0c1.5 0 1.5 2.5.4 2.8l-1.5-.7c-.2-.9 0-2.1 1.1-2.1Zm-2 2.6 2.5 1.2-2.5 1.4-2.5-1.4ZM9 10l3 1.3 2.8-1.4c1 3 3.2 5.3 2.4 7.2l-1.5-.5-1.5 3.2H10c-.5-1-2.4-4-3.4-3.2C6 14.5 8.2 12 9 10Z" fill-rule="evenodd"/></svg>Linux</b>
+      </div>
+    </section>
+    <section class="demo band" id="demo">
+      <div class="wrap">
+        <h2 id="demo-title" data-appear><span data-en="One report, three formats">一份周报，三种格式</span></h2>
+        <div class="format-tabs" role="tablist" aria-labelledby="demo-title">
+          <button id="tab-word" type="button" role="tab" aria-selected="false" aria-controls="panel-word" tabindex="-1">
+            <img src="assets/word.png" data-en-src="assets/word.en.png" alt="" width="1310" height="830">
+            <span><b>Word</b><small><span data-en="Page layout">文档排版</span> · DOCX</small></span>
+          </button>
+          <button id="tab-excel" type="button" role="tab" aria-selected="true" aria-controls="panel-excel">
+            <img src="assets/workspace.png" data-en-src="assets/workspace.en.png" alt="" width="1310" height="830">
+            <span><b>Excel</b><small><span data-en="Formulas">公式计算</span> · XLSX</small></span>
+          </button>
+          <button id="tab-slides" type="button" role="tab" aria-selected="false" aria-controls="panel-slides" tabindex="-1">
+            <img src="assets/slides.png" data-en-src="assets/slides.en.png" alt="" width="1310" height="830">
+            <span><b>PowerPoint</b><small><span data-en="Slide charts">图表演示</span> · PPTX</small></span>
+          </button>
+        </div>
+        <div id="panel-word" class="editor-panel" role="tabpanel" aria-labelledby="tab-word" hidden>
+          <div class="sample-info">
+            <p><span data-en="Use headings, paragraphs and a table to lay out a one-page research brief.">用标题、段落和表格，把编校进度排成一页研究简报。</span></p>
+            <a href="assets/research-brief.docx" data-en-href="assets/research-brief.en.docx" download class="textlink"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="Download DOCX">下载示例文档</span></a>
+          </div>
+          <a class="editor-image" href="assets/word.png" data-en-href="assets/word.en.png" target="_blank" rel="noopener">
+            <img src="assets/word.png" data-en-src="assets/word.en.png" width="1310" height="830" alt="文档编辑器中的编校周报、专题进度表和下周安排" data-en-alt="The document editor showing a research brief with a progress table and next week’s priorities">
+          </a>
+          <div class="caption"><span data-en="Editor screenshot. Download the sample to edit it in the desktop app.">上图为编辑器截图，下载示例后可在桌面端编辑。</span>
+            <a href="assets/word.png" data-en-href="assets/word.en.png" target="_blank" rel="noopener"><span data-en="View full size">查看原图</span><svg class="icon open" aria-hidden="true"><use href="#open"/></svg></a></div>
+        </div>
+        <div id="panel-excel" class="editor-panel" role="tabpanel" aria-labelledby="tab-excel">
+          <div class="sample-info">
+            <p><span data-en="Change Friday’s count from 4 to 5 and watch the weekly total.">把周五的已校篇数从 4 改成 5，查看合计。</span></p>
+            <a href="assets/weekly-review.xlsx" data-en-href="assets/weekly-review.en.xlsx" download class="textlink"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="Download XLSX">下载示例周报</span></a>
+          </div>
+          <div class="workbook">
+            <div class="demo-controls">
+              <div class="book-title"><svg class="icon grid-icon" aria-hidden="true"><use href="#sheet"/></svg><span data-en="weekly-review.en.xlsx">weekly-review.xlsx</span></div>
+              <div class="edit"><label for="number"><span data-en="Friday">周五</span> · H6</label>
+                <div class="stepper">
+                  <button id="minus" aria-label="减一">−</button>
+                  <input type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" id="number" value="4" autocomplete="off" aria-describedby="constraint">
+                  <button id="plus" aria-label="加一">+</button>
+                </div>
+              </div>
+              <svg class="icon arrow relation" aria-hidden="true"><use href="#arrow"/></svg><div class="total" aria-live="polite"><span data-en="Total">已校合计</span> · I16 <strong id="sum">155</strong></div>
+              <button class="reset" id="reset"><svg class="icon reload" aria-hidden="true"><use href="#reload"/></svg><span data-en="Reset">重置</span></button>
+            </div>
+            <div id="constraint" role="status" hidden><span data-en="Enter a whole number from 0 to 99.">请输入 0 到 99 的整数。</span></div>
+            <div class="sheet-clip"><div class="sheet">
+              <img src="assets/workspace.png" data-en-src="assets/workspace.en.png" data-en-alt="The ONLYOFFICE spreadsheet editor displaying a weekly editorial review" width="1310" height="830" alt="ONLYOFFICE · 研究简报编校周报">
+              <button class="cell h6" data-cell="h6" aria-label="编辑 H6">4</button>
+              <span class="cell i6" data-cell="i6">20</span><span class="cell j6" data-cell="j6">0</span><span class="cell k6" data-cell="k6">100.0%</span>
+              <span class="cell h16" data-cell="h16">27</span><span class="cell i16" data-cell="i16">155</span><span class="cell j16" data-cell="j16">20</span><span class="cell k16" data-cell="k16">88.6%</span>
+            </div></div>
+            <table class="mobile-sheet">
+              <thead><tr><th><span data-en="Topic">研究专题</span></th><th><span data-en="Fri">周五</span></th><th><span data-en="Done">已校</span></th><th><span data-en="Left">待校</span></th><th><span data-en="Rate">完成率</span></th></tr></thead>
+              <tbody>
+                <tr><th><span data-en="Economy">宏观经济</span></th><td data-cell="h6">4</td><td data-cell="i6">20</td><td data-cell="j6">0</td><td data-cell="k6">100.0%</td></tr>
+                <tr><th><span data-en="Others">其他专题</span></th><td>23</td><td>135</td><td>20</td><td>87.1%</td></tr>
+                <tr><th><span data-en="All">全部专题</span></th><td data-cell="h16">27</td><td data-cell="i16">155</td><td data-cell="j16">20</td><td data-cell="k16">88.6%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="caption"><span><span data-en="This page simulates the workbook formulas without saving changes. Run the desktop example for full editing.">网页仅模拟周报公式，修改不会写入文件。完整编辑功能请运行桌面示例。</span></span>
+            <a href="assets/workspace.png" data-en-href="assets/workspace.en.png" target="_blank" rel="noopener"><span data-en="View full editor screenshot">查看完整编辑器截图</span><svg class="icon open" aria-hidden="true"><use href="#open"/></svg></a></div>
+        </div>
+        <div id="panel-slides" class="editor-panel" role="tabpanel" aria-labelledby="tab-slides" hidden>
+          <div class="sample-info">
+            <p><span data-en="Present daily output, progress by topic and next week’s workload in three slides.">用三页幻灯片展示每日编校量、专题完成率和下周计划。</span></p>
+            <a href="assets/weekly-slides.pptx" data-en-href="assets/weekly-slides.en.pptx" download class="textlink"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="Download PPTX">下载示例演示稿</span></a>
+          </div>
+          <a class="editor-image" href="assets/slides.png" data-en-href="assets/slides.en.png" target="_blank" rel="noopener">
+            <img src="assets/slides.png" data-en-src="assets/slides.en.png" width="1310" height="830" alt="演示文稿编辑器中的三页周报和每日编校量柱状图" data-en-alt="The presentation editor showing three slides and a column chart of daily review counts">
+          </a>
+          <div class="caption"><span data-en="Editor screenshot. The sample contains three editable charts.">上图为编辑器截图，示例中的三张图表均可编辑。</span>
+            <a href="assets/slides.png" data-en-href="assets/slides.en.png" target="_blank" rel="noopener"><span data-en="View full size">查看原图</span><svg class="icon open" aria-hidden="true"><use href="#open"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+    <section id="start" class="wrap band start">
+      <div data-appear>
+        <h2><span data-en="Run the desktop example">运行桌面示例</span></h2>
+        <p><span data-en="One Avalonia window, two local service implementations.">同一个 Avalonia 窗口，两种本地服务实现。</span></p>
+      </div>
+      <div class="guide">
+        <ol class="steps">
+          <li data-appear><h3><span data-en="Set up your tools">准备环境</span></h3><p><span data-en="On Windows x64, install the .NET 10 SDK and WebView2 Runtime, then open the source tree.">以 Windows x64 为例，安装 .NET 10 SDK 和 WebView2 运行时，准备好项目源码。</span></p></li>
+          <li data-appear><h3><span data-en="Locate the editor assets">放好编辑器资源</span></h3><p><span data-en="Check for ">确保仓库内存在 </span><code>out/Office/index.html</code><span data-en=" or set ">，或将 </span><code>OfficeAssetsDir</code><span data-en=" to your Office assets directory."> 指向已有的 Office 资源目录。</span></p>
+            <details><summary><span data-en="Need to assemble the assets?">还没有资源？</span></summary>
+            <p><span data-en="Prepare Node.js, PowerShell 7.3+ and the matching source archive. Put ">先准备 Node.js、PowerShell 7.3+ 和配套源码包。将 </span><code>WarrenQ-Office-9.4.0-129.20261222-source.zip</code><span data-en=" next to the project folder. From the repository root, run "> 放在项目文件夹旁，在仓库根目录运行 </span><code>pwsh -File ./Source/build.ps1</code><span data-en=". The output directory must not already exist.">。输出目录必须是新目录。</span></p>
+            </details></li>
+          <li data-appear><h3><span data-en="Try a copy of the workbook">打开周报副本</span></h3><p><span data-en="Run from the repository root. Ctrl+S overwrites the open file. External changes reload the file and discard unsaved edits.">在仓库根目录运行示例。修改 H6 后按 Ctrl+S 会覆盖原文件。外部程序改动文件会触发重载，未保存的编辑会丢失。</span></p></li>
+        </ol>
+        <div class="service" data-appear>
+          <div class="switch" role="group" aria-label="OfficeHost">
+            <button data-host="csharp" aria-pressed="true">C#</button>
+            <button data-host="rust" aria-pressed="false">Rust</button>
+          </div>
+          <div class="terminal">
+            <div class="terminal-top"><span>PowerShell</span><button id="copy-code"><svg class="icon copy" aria-hidden="true"><use href="#copy"/></svg><span><span data-en="Copy">复制命令</span></span></button></div>
+            <pre><code id="commands">dotnet run --project ./Source/preview/OfficePreview.csproj -c Debug</code></pre>
+          </div>
+          <p class="hint" id="csharp"><span data-en="Or open ">也可以在 Visual Studio 中打开 </span><code>WarrenQ.Office.sln</code><span data-en=" in Visual Studio, set OfficePreview as the startup project and press F5.">，将 OfficePreview 设为启动项目，按 F5。</span></p>
+          <p class="hint" id="rust" hidden><span data-en="Also requires Rust stable (2024 edition), a native linker and PowerShell 7.3+. Rust replaces the service while Avalonia hosts the window.">另需 Rust stable（支持 2024 版）、本机链接器和 PowerShell 7.3+。Rust 替换本地文档服务，桌面窗口仍使用 Avalonia。</span></p>
+          <span id="copy-status" class="hint" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <section id="integration" class="integration band">
+      <div class="wrap">
+        <div class="lead" data-appear>
+          <div><h2><span data-en="Integrate with your app">接入现有应用</span></h2><p><span data-en="Keep the editor in your workspace and let a local process handle files.">编辑器留在工作区，文件读写交给独立的本地进程。</span></p></div>
+          <a class="textlink" href="assets/PROTOCOL.txt" data-en-href="assets/PROTOCOL.en.txt" target="_blank" rel="noopener"><span data-en="Read the protocol">阅读通信协议</span><svg class="icon open" aria-hidden="true"><use href="#open"/></svg></a>
+        </div>
+        <div class="flow" data-appear>
+          <div><svg class="icon win" aria-hidden="true"><use href="#win"/></svg><div><b><span data-en="Desktop app">桌面应用</span></b><small><span data-en="Window and file permissions">管理窗口和文件权限</span></small></div></div>
+          <span>JSON · stdio<em></em></span>
+          <div><svg class="icon server" aria-hidden="true"><use href="#server"/></svg><div><b>OfficeHost</b><small><span data-en="Local file access">读写本地文档</span></small></div></div>
+          <span>127.0.0.1<em></em></span>
+          <div><svg class="icon file" aria-hidden="true"><use href="#file"/></svg><div><b>WebView</b><small><span data-en="Embedded editor">嵌入文档编辑器</span></small></div></div>
+        </div>
+        <div class="qa" data-appear>
+          <details><summary><span data-en="How do I open a document?">如何打开第一份文档？</span></summary><p><span data-en="Start OfficeHost with ">以 </span><code>--stdio</code><span data-en=" and the asset directory. On "> 和资源目录启动 OfficeHost。收到 </span><code>listening</code><span data-en=", open the session’s loopback URL in the WebView. Wait for "> 后，把本次会话的回环地址交给 WebView。等 </span><code>ready</code><span data-en=" before sending an "> 事件，再发送带文档编号、文件绝对路径和只读状态的 </span><code>open</code><span data-en=" command with the document ID, absolute path and read-only flag."> 指令。</span></p></details>
+          <details><summary><span data-en="When is a save complete?">怎样确认文件已经保存？</span></summary><p><span data-en="Send ">发送 </span><code>save</code><span data-en=" and match the document ">，用文档编号 </span><code>id</code><span data-en=" and "> 和请求号 </span><code>request</code><span data-en=" to the response. Only report success after receiving the matching "> 匹配响应。收到对应的 </span><code>saved</code><span data-en=" event."> 事件后再提示保存成功。</span></p></details>
+          <details><summary><span data-en="Which desktop targets are configured?">有哪些桌面构建目标？</span></summary><p><span data-en="Scripts target Windows x64, macOS x64 / ARM64 and Linux x64 / ARM64. Verify the system WebView, fonts and input methods on Kylin, UOS and other target distributions.">脚本提供 Windows x64、macOS x64 / ARM64 和 Linux x64 / ARM64 目标。麒麟、统信 UOS 等环境还需在目标机器验证系统 WebView、字体和输入法。</span></p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap" id="license">
+    <div class="footnote">
+      <a class="brand" href="#top"><img width="34" height="34" src="assets/office.svg" alt="">WarrenQ-F1 Office</a>
+      <p><span data-en="Based on ONLYOFFICE Docs Community Edition 9.4.0-129. The local service and desktop example are available under GNU AGPL v3.">基于 ONLYOFFICE Docs 社区版 9.4.0-129。独立服务与桌面示例按 GNU AGPL 第 3 版提供。</span></p>
+    </div>
+    <div class="links"><b><span data-en="Licenses">开源许可</span></b>
+      <a href="assets/LICENSE.txt" target="_blank" rel="noopener">GNU AGPL v3</a>
+      <a href="assets/ONLYOFFICE.txt" target="_blank" rel="noopener">ONLYOFFICE <span data-en="additional terms">附加条款</span></a>
+      <a href="assets/NOTICE.txt" data-en-href="assets/NOTICE.en.txt" target="_blank" rel="noopener"><span data-en="Modifications & credits">修改与署名</span></a>
+      <a href="assets/motion-LICENSE.txt" target="_blank" rel="noopener"><span data-en="Site animation">页面动效</span> · Motion</a>
+    </div>
+    <a class="textlink" href="#top"><span data-en="Back to top">回到顶部</span><svg class="icon up" aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
+  <div class="copyright">
+    <span><span data-en="Open source">开源</span> · <a href="assets/LICENSE.txt" target="_blank" rel="noopener">GNU AGPL v3</a></span>
+    <span class="extra-dot" aria-hidden="true">·</span>
+    <span class="holder">© 2026 <span lang="zh-CN">上海恒生聚源数据服务有限公司</span> <span data-en="All rights reserved.">版权所有</span></span>
+  </div>
+</body>
+</html>

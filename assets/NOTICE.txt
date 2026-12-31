@@ -1,0 +1,47 @@
+WarrenQ-F1 文档组件 · 2026-12-22 修改
+本组件由 WarrenQ-F1 维护，基于 ONLYOFFICE Docs Community Edition 9.4.0-129。
+原开发者 Ascensio System SIA，Copyright (C) 2009-2026 Ascensio System SIA。
+这是本地集成的修改版，未获得原厂背书。程序不提供担保，在适用法律允许的范围内
+不保证适销性或特定用途适用性。按 GNU AGPL 第 3 版及适用附加条款享有修改和再分发权。
+商标归各自权利人所有，本许可不授予商标权。
+ONLYOFFICE is a trademark of Ascensio System SIA.
+
+本次修改
+• 改用官方社区发行包的桌面编辑器与 API 模板，删去 preload.html 中未部署的 Visio 预加载链接。
+  保留原厂图形标识，宿主调整其显示位置。
+• 将前端封装更名为 WarrenQ.Office.Web 并适配本机离线使用，使用本地文档协议、转换器、字体目录、
+  预览图和空标准主题目录。移除封装的 Connector，关闭商业品牌、定制和高级 API 开关。
+• 修改预开、页签切换、文档就绪事件、保存副本和界面布局。
+• 未使用 Developer Edition 容器中的发行文件。社区版编辑器脚本及 x2t 文件来自下列版本。
+
+• 将文档服务移至独立的无窗体进程。编辑器页面负责选区读取、表格输入提交、多页签和预热。
+  使用标准输入输出与调用方通信，增加会话校验、每次保存的授权、外部修改检查与临时文件替换。
+
+许可和署名
+下列第三方许可和署名按原始文件名收录在“第三方声明”中。服务的 GNU AGPL 第 3 版正文见 LICENSE.txt。ONLYOFFICE 的附加条款适用于相关原厂作品。
+1. ONLYOFFICE sdkjs、web-apps、core、DocumentServer 对应 LICENSE 的内容一致，
+   见运行目录中的 LICENSE.txt，含 AGPL-3.0-only 正文及第 7 条附加条款。非代码插图、图标及技术资料
+   按上游指定范围适用 CC BY-SA 4.0，见 CC-BY-SA-4.0.txt。原始归属与商标标识保留。
+2. WarrenQ.Office.Web 基于 onlyoffice-web-comp © electroluxcode。原封装署名为 onlyoffice-purewarrenq © 2026 contributors。
+   原始封装声明见 wrapper-NOTICE.txt，其中关于旧桌面应用界面的说明仅指历史版本。
+   适配代码采用 GNU AGPL 第 3 版。原始文件如另有许可或允许后续版本，保留该授权。
+3. CryptPad onlyoffice-x2t-wasm v9.3.2+4 源自 Euro-Office 和 ONLYOFFICE。
+   见 x2t-src-ATTRIBUTION.txt、x2t-src-core-LICENSE.txt 和 x2t-src-core-3DPARTY.txt。
+4. ExcelJS 4.4.0 用于复杂 CSV 转换。© 2014–2019 Guyon Roche，MIT，见 ExcelJS.txt。浏览器包内嵌依赖的署名与许可见 ExcelJS-Dependencies.txt。
+   Brotli 解码器 © 2013 Google Inc.，Apache-2.0，见 Apache-2.0.txt 和源码文件头。
+5. Carlito © 2010–2013 tyPoland Lukasz Dziedzic，保留字体名 Carlito，SIL OFL 1.1。
+   Liberation Sans、Serif 和 Mono 2.1.5 © 2010 Google Corporation、© 2012 Red Hat, Inc.，
+   SIL OFL 1.1。Droid Sans Fallback © Google Corporation 2006、Android Open Source Project，
+   Apache-2.0。见 core-fonts-* 和 Liberation-2.1.5.txt。原字体未修改，仅作传输编码与文档字体匹配。
+6. 英文词典的作者和声明随 dictionaries/en_US 提供。各组件的上游第三方清单见 *-3DPARTY.txt，
+   上游源码树中的许可文件节选汇集在 *-third-party.txt。清单涵盖上游工程和样例，
+   不能据此推断所有列出的模块均已链接。第三方作品保留原有许可。
+
+7. 文档服务基于 Microsoft .NET 10，随附运行时的声明见 DOTNET-LICENSE.txt 与 DOTNET-THIRD-PARTY-NOTICES.txt。
+
+源码
+适配源码单独提供，版本和获取方式见下方“源码获取”。
+2026-12-23 在编辑器的“关于”面板中增加“许可、修改记录及源码信息”入口，合并随包声明并调整本地文档服务和打包流程。
+
+转换器修改记录 2026-12-22
+WarrenQ-F1 基于 CryptPad v9.3.2+4 重新编译 x2t，移除可选 GPC 模块、对应示例和旧配置，调整构建依赖获取步骤并输出链接记录。保留原有 AGG 许可和其他适用声明。

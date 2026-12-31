@@ -1,0 +1,93 @@
+Local document service protocol, version 1
+
+The service and the client can be built independently. The service has no
+window. One process serves one WebView and multiple documents in that view.
+Documents in the same workspace can share the process and view.
+
+The service reads commands from a trusted client on standard input and writes
+one UTF-8 JSON event per line to standard output. Use absolute paths. Pass only
+the runtime directory and startup options on the command line. The HTTP routes
+between the editor page and the service are internal to those two components.
+
+Getting started
+
+1. Start WarrenQ.Office.Host --stdio <Office directory> with redirected input
+   and output. On Windows use WarrenQ.Office.Host.exe. Run as a regular user,
+   limit inherited handles, keep standard input open and drain output continuously.
+
+2. Wait for the first event, for example
+   {"type":"listening","version":1,"url":"http://127.0.0.1:PORT/#SESSION"}
+   Accept only version 1 and the loopback URL returned by this process. Load
+   the full URL in your WebView or browser. Never log it, share it, send it to
+   third parties or reuse it in another session. The page consumes the fragment
+   and clears it from the address bar.
+
+3. The page sends ready once initialization succeeds. You may queue open
+   requests during startup. The service processes them in order. The example
+   below opens a read-only document, enables editing and saves it. Wait for the
+   corresponding event before sending any command that depends on the result.
+
+   {"type":"user","user":"Demo user"}
+   {"type":"open","id":"doc1","path":"D:\\Samples\\Report.docx","readOnly":true,"request":1}
+   {"type":"readonly","id":"doc1","readOnly":false,"request":2}
+   {"type":"save","id":"doc1","request":3}
+   {"type":"close","id":"doc1"}
+   {"type":"shutdown"}
+
+Client commands
+
+user       Optional display name. The default is the localized user label.
+           Never pass credentials, account objects or application tokens.
+open       Supply id, path, readOnly and request. Opening the same file with
+           the same id selects its existing tab. Access defaults to read-only.
+preload    Use a new id and a file path to open a read-only tab in the background.
+warm       Use an open document's id to prepare blank documents in memory for
+           the other editor types.
+readonly   Supply id and readOnly. Each document has its own access mode.
+commit     Supply id and request. Check the cell currently being edited in the
+           spreadsheet. The service reports dirty and committed.
+save       Authorize a single write to a loaded, editable document. Supply id
+           and request. Use increasing positive integers for request. Allow
+           only one outstanding save request per document.
+cancel     Revoke write authorization for the specified request.
+close      Supply id. Resolve unsaved changes first. Discard old events once
+           closed and never reuse that id.
+shutdown   Exit the service. Closing standard input also causes it to exit.
+           Check all save results before shutting down.
+
+Client-generated IDs are 1 to 64 ASCII letters, digits, hyphens or underscores.
+An ID cannot start with an underscore or encode an actual file path. The client
+must check permissions before opening a local file. The service does not log
+users in, check business permissions or download files. The browser cannot
+choose an output path.
+
+Events and failures
+
+* Match opened, committed and saved by id and request. Only a completed disk
+  write produces saved. Its sha256 field is the lowercase hexadecimal digest
+  of the bytes written. File watchers can use it to distinguish this save from
+  a subsequent external change. Older clients may ignore the field. With
+  --xlsx-copy, if a legacy XLS file must be exported as XLSX, the success
+  event can include copyPath. In that case the original file is unchanged.
+
+* dirty and readonly report the modified and actual access states. Ctrl+S or
+  Cmd+S produces save-request. The client decides whether to issue save. Keep
+  the unsaved flag until success. A failure, timeout or interruption does not
+  confirm that the file was saved.
+
+* The operation field on error identifies the failed operation. Match the
+  event by id and request, regardless of queue position. On reloaded, process
+  exit or disconnection, stop pending transactions and alert the user. Unsaved
+  browser changes may be lost.
+
+* The page sends document.textSelection or document.spreadsheetSelection
+  through browser messages. Each message contains id and action, with optional
+  text, x, y, w and h. Accept messages only for the current document. Actions
+  include begin, show, dismiss and tooLarge. The client decides whether to
+  forward a selection to the application.
+
+* The service listens on a random port on 127.0.0.1. The page uses a dedicated
+  session header for document access. Only standard input accepts control
+  commands. Session checks do not protect against malicious programs running
+  under the same OS account. Production deployments should use application
+  sandboxing, OS permissions, code signing and package integrity checks.

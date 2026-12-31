@@ -1,0 +1,83 @@
+WarrenQ-F1 Office component
+English translation of NOTICE.txt. The original notices and licenses remain applicable.
+
+Modified by WarrenQ-F1 on 2026-12-22.
+Based on ONLYOFFICE Docs Community Edition 9.4.0-129.
+Original developer: Ascensio System SIA, Copyright (C) 2009–2026 Ascensio System SIA.
+
+This local integration is a modified version. Ascensio System SIA has not
+endorsed it. The program is provided without warranty, including warranties
+of merchantability or fitness for a particular purpose, to the extent
+permitted by applicable law. Modification and redistribution are subject to
+GNU AGPL version 3 and applicable additional terms. Trademarks belong to
+their respective owners. This license grants no trademark rights.
+ONLYOFFICE is a trademark of Ascensio System SIA.
+
+Modifications
+
+* Switched to the desktop editor and API templates from the official
+  Community Edition distribution. Removed unused Visio preload links from
+  preload.html. The host repositions the original graphical logo.
+* Renamed the front-end wrapper WarrenQ.Office.Web and adapted it for local,
+  offline use with the document protocol, converter, fonts, previews and an
+  empty standard theme directory. Removed the wrapper's Connector. Disabled
+  commercial branding, customization and advanced API options.
+* Adjusted preloading, tab switching, document readiness events, saving
+  copies and the interface layout.
+* No distribution files from the Developer Edition container were used.
+  The Community Edition scripts and x2t come from the versions listed here.
+* Moved the document service into a separate windowless process. The editor
+  page handles selections, cell input, tabs and warm-up. The client uses
+  standard input and output. Added session checks, authorization per save,
+  checks for external changes and replacement through temporary files.
+
+Licenses and credits
+
+The component's third-party notices retain the original license filenames.
+See LICENSE.txt for GNU AGPL version 3. Additional ONLYOFFICE terms apply
+to the corresponding original works.
+
+1. The license texts for ONLYOFFICE sdkjs, web-apps, core and DocumentServer
+   match. The runtime LICENSE.txt includes AGPL-3.0-only and additional
+   terms under section 7. The upstream license applies CC BY-SA 4.0 to the
+   specified non-code illustrations, icons and technical materials. See
+   CC-BY-SA-4.0.txt. Original credits and trademark notices are preserved.
+2. WarrenQ.Office.Web is based on onlyoffice-web-comp © electroluxcode.
+   The original wrapper credit is onlyoffice-purewarrenq © 2026 contributors.
+   See wrapper-NOTICE.txt. References to a former desktop interface concern
+   historical versions. The adaptation uses GNU AGPL version 3. Files with
+   other grants or permission to use later versions retain those grants.
+3. CryptPad onlyoffice-x2t-wasm v9.3.2+4 derives from Euro-Office and
+   ONLYOFFICE. See x2t-src-ATTRIBUTION.txt, x2t-src-core-LICENSE.txt
+   and x2t-src-core-3DPARTY.txt.
+4. ExcelJS 4.4.0 converts complex CSV files. © 2014–2019 Guyon Roche, MIT.
+   See ExcelJS.txt and ExcelJS-Dependencies.txt for bundled dependencies.
+   The Brotli decoder is © 2013 Google Inc., Apache-2.0. See Apache-2.0.txt
+   and the source headers.
+5. Carlito © 2010–2013 tyPoland Lukasz Dziedzic, reserved font name Carlito,
+   SIL OFL 1.1. Liberation Sans, Serif and Mono 2.1.5 © 2010 Google Corporation,
+   © 2012 Red Hat, Inc., SIL OFL 1.1. Droid Sans Fallback © 2006 Google
+   Corporation, Android Open Source Project, Apache-2.0. See core-fonts-*
+   and Liberation-2.1.5.txt. The original fonts are unmodified. Changes
+   concern transport encoding and document font matching only.
+6. English dictionary credits and notices accompany dictionaries/en_US.
+   See *-3DPARTY.txt for upstream component lists and *-third-party.txt
+   for collected excerpts from upstream license files. These lists also
+   cover upstream examples. Inclusion does not establish that a module
+   was linked. Third-party works retain their respective licenses.
+7. The document service uses Microsoft .NET 10. See DOTNET-LICENSE.txt
+   and DOTNET-THIRD-PARTY-NOTICES.txt for runtime notices.
+
+Source
+
+Adaptation sources are supplied separately. See the source information
+in the editor's About panel for the version and how to obtain them.
+On 2026-12-23, WarrenQ-F1 added a link to licenses, changes and source
+information in About, consolidated notices, and adjusted the local
+service and packaging process.
+
+Converter changes on 2026-12-22
+
+WarrenQ-F1 rebuilt x2t from CryptPad v9.3.2+4, removed the optional GPC
+module, its samples and build references, and generated link records.
+Existing AGG and other applicable notices are preserved.
